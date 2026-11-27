@@ -5,8 +5,15 @@ Langage : C++
 
 ## Compiler
 
+Projet 2, partie 1 :
+
 ```
 g++ main.cpp StratPlayer.cpp -o projet2
+```
+Projet 2, partie 2 :
+
+```
+g++ main2.cpp AgentPlayer.cpp -o projet3
 ```
 
 ## Lancer la simulation
