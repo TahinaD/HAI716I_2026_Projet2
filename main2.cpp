@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <cstring>
+#include <random>
 #include "AgentPlayer.hpp"
 using namespace std;
 
@@ -39,8 +40,8 @@ void meeting(AgentPlayer &p1, AgentPlayer &p2) {
 	p2.win(p1Color); 
 }
 
-void playTurn(vector<AgentPlayer> &players, vector<int> &indexes, int nplayers, bool & sameColor) {
-	random_shuffle(indexes.begin(), indexes.end());
+void playTurn(vector<AgentPlayer> &players, vector<int> &indexes, int nplayers, unsigned seed, bool & sameColor) {
+	shuffle(indexes.begin(), indexes.end(), default_random_engine(seed));
 	for (int k = 0; k < nplayers - 1; k += 2)
 		meeting(players[indexes[k]], players[indexes[k+1]]);
 	for (int i = 0; i < nplayers; i++) {
@@ -53,25 +54,37 @@ void playTurn(vector<AgentPlayer> &players, vector<int> &indexes, int nplayers, 
 }
 
 int main(int argc, char** argv) {
-	if (argc != 3 || !isIntInput(argv[2]) || !isIntInput(argv[1]) || atoi(argv[1]) < 2) {
-		cout << "Argument 1 : taille de la population (au moins 2 joueurs)" << endl;
+	if (argc != 3 || (strcmp(argv[1], "base_game") && strcmp(argv[1], "new_rules")) || !isIntInput(argv[2])) {
+		cout << "Argument 1 : " << endl;
+		cout << "- base_game : jeu du t-shirt, 16 joueurs, 30 tours maximum" << endl;
+		cout << "	joueurs pairs -> regle majorite simple" << endl;
+		cout << "	joueurs impairs -> regle plus grande recompense cummulee" << endl;
+		cout << "- new_rules : jeu du t-shirt, 16 joueurs, 30 tours maximum" << endl;
+		cout << "	joueurs 0 mod 4 -> regle majorite simple" << endl;
+		cout << "	joueurs 1 mod 4 -> regle plus grande recompense cummulee" << endl;
+		cout << "	joueurs 2 mod 4 -> regle majorite trois dernieres" << endl;
+		cout << "	joueurs 3 mod 4 -> regle changement sur cinq" << endl;
 		cout << "Argument 2 : graine (positive)" << endl;
 		return 0;
 	}
 	
-	srand(atoi(argv[2]));
+	unsigned seed = atoi(argv[2]);
+	srand(seed);
 
-	int nplayers = atoi(argv[1]);
+	int nplayers = 16;
 	vector<AgentPlayer> players;
 	vector<int> indexes;
 	cout << "\nJEU DU T-SHIRT\n" << endl;
-	for (int k = 0; k < nplayers/2; k++) {
-		players.push_back(AgentPlayer(k, Regle::SIMPLEMAJORITY));
-		indexes.push_back(k);
-	}
-	for (int k = nplayers/2; k < nplayers; k++) {
-		players.push_back(AgentPlayer(k, Regle::MOSTREWARDING));
-		indexes.push_back(k);
+	if (!strcmp(argv[1], "base_game")) {
+		for (int k = 0; k < nplayers; k++) {
+			players.push_back(AgentPlayer(k, k%2));
+			indexes.push_back(k);
+		}
+	} else {
+		for (int k = 0; k < nplayers; k++) {
+			players.push_back(AgentPlayer(k, k%4));
+			indexes.push_back(k);
+		}
 	}
 	cout << "\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~" << endl;
 
@@ -79,7 +92,7 @@ int main(int argc, char** argv) {
 	int maxTurns = 30;
 	for (int currentTurn = 1; currentTurn < maxTurns && !sameColor; currentTurn++) {
 		cout << "\n********************* Tour " << currentTurn << " *********************\n" << endl;
-		playTurn(players, indexes, nplayers, sameColor);	
+		playTurn(players, indexes, nplayers, seed, sameColor);	
 	}
 
 	cout << "\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n" << endl;
