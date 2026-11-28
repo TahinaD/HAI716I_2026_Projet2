@@ -18,6 +18,8 @@ g++ main2.cpp AgentPlayer.cpp -o projet3
 
 ## Lancer la simulation
 
+### Partie 2.1
+
 Sans l'affichage des tours :
 
 ```
@@ -32,7 +34,7 @@ Avec l'affichage des tours :
 
 choix du format : ft - axelrod_base - axelrod - axelrod_bruit - axelrod_horizon_inconnu
 
-### Exemples :
+#### Exemples :
 
 FOUR-T contre tous sans affichage des résultats de tours :
 
@@ -92,4 +94,26 @@ Tournoi Axelrod avec probabilité de continuer une partie de 95%, avec affichage
 
 ```
 ./projet2 axelrod_horizon_inconnu print_turns
+```
+
+### Partie 2.2
+
+```
+./projet3 <choix du format> <graine>
+```
+
+choix du format : base_game - new_rules
+
+#### Exemples :
+
+Jeu du t-shirt sans les règles majorite trois dernieres couleurs et changement sur cinq, graine 42 :
+
+```
+./projet3 base_game 42
+```
+
+Jeu du t-shirt avec les règles majorite trois dernieres couleurs et changement sur cinq, graine 0 :
+
+```
+./projet3 new_rules 0
 ```

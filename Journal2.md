@@ -70,3 +70,9 @@ Graine 42, 16 joueurs : fin rouge, 27 tours.
 ![screenshot](Screenshots2/New_Rules_42_16_27turns_5change.png)
 
 Ce n'est pas visible ici, mais la graine 0 et 2 ont toutes deux leurs joueurs suivant la règle du changement sur cinq qui ont initiallement le même t-shirt. Cependant, le premier d'entre eux (3) avait un t-shirt initiallement rouge alors que les trois autres avaient un t-shirt bleu pour la graine 42. Cependant, la majorité au premier tour étant rouge, bien que le jeu s'élargit par les circomstances spécifiques pour le changement de t-shirt des joueurs changement sur cinq, ce jeu se termine bien avant la limite, sur la couleur majoritaire.
+
+Modifications choisies : Têtus et Mémoire. Les joueurs têtus pourraient potentiellement influencer les autres s'ils font parties de la majorité, ou totalement bloquer le déroulement vers une impasse s'il y en a au moins deux de couleurs différentes. La modification mémoire impacte directement les décisions des joueurs se basant sur la mémoire moyenne à longue, ce qui constitue la majorité des règles suivies.
+
+Prédiction têtus 2 joueurs : tout dépend des t-shirts affectés aux joueurs suivant cette règle, comme dit précédemment. Si les deux portent des couleurs différentes, il n'y a pas de consensus de couleur, ou s'ils font partie de la minorité après le premier tour. Sinon, ils poussent la majorité.
+
+Prédiction mémoire réinitialisée tous les 7 tours : Les joueurs suivant la règle du changement sur cinq risquent encore plus de ne pas pouvoir changer de t-shirt, sauf vers la fin, et les joueurs majorite trois dernieres couleurs devront attendre trois tour après la réinitialisation avant de refaire le compte.
