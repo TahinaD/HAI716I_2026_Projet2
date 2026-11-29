@@ -95,6 +95,6 @@ Les joueurs têtus 14 et 15 ont la même couleur pour la graine 0, et font parti
 Résultats mémoire réinitialisée : pas de changement pour la graine 0 et 2 puisque le jeu se finit en moins de 7 tours pour ces graines.
 
 Graine 42, 16 joueurs : fin rouge, 26 tours.
-![screenshot](Screenshots2/Memory_42_16.png)
+![screenshot](Screenshots2/Memoire_42_16.png)
 
 Pour la graine 42, on obtient la même fin et un tour de moins. Bien que les gains et l'historique soient réinitialisés, au bout de 7 tours, la majorité est déjà plus ou moins établie dans la population : les joueurs simple majorité ne changent plus de t-shirt après le deuxième tour, les joueurs plus grande récompense cummulée ont une chance sur deux de changer de t-shirt après la réinitialisation, les joueurs majorité trois dernières couleurs ont juste quelques tours de moins, et les joueurs changement sur cinq changent de t-shirt moins souvent. Cette modification affecte plus la deuxième règle, car le tour suivant la réinitialisation leur donne un plus grande probabilité de changer de t-shirt.
