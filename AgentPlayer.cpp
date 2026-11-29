@@ -1,8 +1,8 @@
 #include "AgentPlayer.hpp"
 
-vector<Regle> reglesVector{SIMPLEMAJORITY, MOSTREWARDING, MAJORITYLASTTHIRD, FIVECHANGE};
+vector<Regle> reglesVector{SIMPLEMAJORITY, MOSTREWARDING, MAJORITYLASTTHIRD, FIVECHANGE, TETU};
 vector<string> rulesToStrings{"simple majorite", "plus grosse recompense cummulee", 
-    "majorite trois dernieres couleurs", "changement sur cinq"};
+    "majorite trois dernieres couleurs", "changement sur cinq", "tetu"};
 
 AgentPlayer::AgentPlayer(int givenPlayerID, int ruleToFollow)
     : playerID {givenPlayerID}
@@ -89,6 +89,8 @@ void AgentPlayer::followRule() {
 		case Regle::FIVECHANGE:
 			followFiveChange();
 		break;
+        default:
+        break;
 	}
 }
 
@@ -96,4 +98,11 @@ void AgentPlayer::changeTshirt() {
     cout << "Joueur " << getName() << ", " << "regle " << rulesToStrings[rule];
     cout << " : changement de t-shirt." << endl;
     tshirt = (tshirt == Couleur::ROUGE ? Couleur::BLEU : Couleur::ROUGE);
+}
+
+void AgentPlayer::resetMemory() {
+    winRed = 0;
+    winBlue = 0;
+    history.clear();
+    majority = tshirt;
 }

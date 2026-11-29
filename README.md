@@ -102,7 +102,7 @@ Tournoi Axelrod avec probabilité de continuer une partie de 95%, avec affichage
 ./projet3 <choix du format> <graine>
 ```
 
-choix du format : base_game - new_rules
+choix du format : base_game - new_rules - tetus - memoire
 
 #### Exemples :
 
@@ -116,4 +116,16 @@ Jeu du t-shirt avec les règles majorite trois dernieres couleurs et changement 
 
 ```
 ./projet3 new_rules 0
+```
+
+Jeu du t-shirt avec les règles majorite trois dernieres couleurs et changement sur cinq, deux derniers joueurs têtus, graine 2 :
+
+```
+./projet3 tetus 2
+```
+
+Jeu du t-shirt avec les règles majorite trois dernieres couleurs et changement sur cinq, réinitialisation mémoire tous les 7 tours, graine 42 :
+
+```
+./projet3 memoire 42
 ```

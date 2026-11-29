@@ -40,13 +40,18 @@ void meeting(AgentPlayer &p1, AgentPlayer &p2) {
 	p2.win(p1Color); 
 }
 
-void playTurn(vector<AgentPlayer> &players, vector<int> &indexes, int nplayers, unsigned seed, bool & sameColor) {
+void playTurn(vector<AgentPlayer> &players, vector<int> &indexes, int nplayers, unsigned seed, bool & sameColor, bool reset) {
+	if (reset) {
+		for (int i = 0; i < nplayers; i++)
+			players[i].resetMemory();
+		cout << "Memoire des joueurs reinitialisee." << endl;
+	}
 	shuffle(indexes.begin(), indexes.end(), default_random_engine(seed));
 	for (int k = 0; k < nplayers - 1; k += 2)
 		meeting(players[indexes[k]], players[indexes[k+1]]);
-	for (int i = 0; i < nplayers; i++) {
+	for (int i = 0; i < nplayers; i++)
 		players[i].followRule();
-	}
+
 	Couleur majority = findMajority(players, nplayers);
 	for (int i = 0; i < nplayers; i++)
 		players[i].setMajority(majority);
@@ -54,7 +59,7 @@ void playTurn(vector<AgentPlayer> &players, vector<int> &indexes, int nplayers, 
 }
 
 int main(int argc, char** argv) {
-	if (argc != 3 || (strcmp(argv[1], "base_game") && strcmp(argv[1], "new_rules")) || !isIntInput(argv[2])) {
+	if (argc != 3 || (strcmp(argv[1], "base_game") && strcmp(argv[1], "new_rules") && strcmp(argv[1], "tetus") && strcmp(argv[1], "memoire")) || !isIntInput(argv[2])) {
 		cout << "Argument 1 : " << endl;
 		cout << "- base_game : jeu du t-shirt, 16 joueurs, 30 tours maximum" << endl;
 		cout << "	joueurs pairs -> regle majorite simple" << endl;
@@ -64,6 +69,8 @@ int main(int argc, char** argv) {
 		cout << "	joueurs 1 mod 4 -> regle plus grande recompense cummulee" << endl;
 		cout << "	joueurs 2 mod 4 -> regle majorite trois dernieres" << endl;
 		cout << "	joueurs 3 mod 4 -> regle changement sur cinq" << endl;
+		cout << "- tetus : mode new_rules, mais les deux derniers joueurs ne changent jamais de t-shirt." << endl;
+		cout << "- memoire : mode new_rules, mais la memoire des joueurs est reinitialisee tous les 7 tours." << endl;
 		cout << "Argument 2 : graine (positive)" << endl;
 		return 0;
 	}
@@ -81,18 +88,27 @@ int main(int argc, char** argv) {
 			indexes.push_back(k);
 		}
 	} else {
-		for (int k = 0; k < nplayers; k++) {
+		int k = 0;
+		for (; k < nplayers - 2; k++) {
 			players.push_back(AgentPlayer(k, k%4));
 			indexes.push_back(k);
 		}
+		int irule = (!strcmp(argv[1], "tetus") ? 4 : k%4);
+		players.push_back(AgentPlayer(k, irule));
+		indexes.push_back(k);
+		k++;
+		irule = (!strcmp(argv[1], "tetus") ? 4 : k%4);
+		players.push_back(AgentPlayer(k, irule));
+		indexes.push_back(k);
 	}
+
 	cout << "\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~" << endl;
 
-	bool sameColor = false;
+	bool sameColor = false, memoryReset = !strcmp(argv[1], "memoire");
 	int maxTurns = 30;
 	for (int currentTurn = 1; currentTurn < maxTurns && !sameColor; currentTurn++) {
 		cout << "\n********************* Tour " << currentTurn << " *********************\n" << endl;
-		playTurn(players, indexes, nplayers, seed, sameColor);	
+		playTurn(players, indexes, nplayers, seed, sameColor, (currentTurn%7 == 1 && memoryReset));	
 	}
 
 	cout << "\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n" << endl;

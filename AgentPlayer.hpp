@@ -7,12 +7,11 @@
 using namespace std;
 
 enum Couleur{ROUGE, BLEU};
-enum Regle{SIMPLEMAJORITY, MOSTREWARDING, MAJORITYLASTTHIRD, FIVECHANGE};
+enum Regle{SIMPLEMAJORITY, MOSTREWARDING, MAJORITYLASTTHIRD, FIVECHANGE, TETU};
 
 class AgentPlayer
 {
 	public:
-
 		AgentPlayer(int givenPlayerID, int ruleToFollow);
 		Couleur getTshirtColor();
 		void win(Couleur gagnante);
@@ -26,6 +25,7 @@ class AgentPlayer
 		void followMajorityLastThird();
 		void followFiveChange();
 		void followRule();
+		void resetMemory();
 
 	private:
 		const int playerID;
